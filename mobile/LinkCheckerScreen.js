@@ -77,6 +77,10 @@ const APP_SECRET = process.env.EXPO_PUBLIC_APP_SECRET || '';
 const WEB_APP_URL = 'https://verifyweb-phi.vercel.app';
 const APK_URL = `${WEB_APP_URL}/link-checker.apk`;
 export const PRIVACY_URL = `${WEB_APP_URL}/privacy`;
+// The privacy page in the reader's language (Hebrew is the original at /privacy).
+export function privacyUrlFor(lang) {
+  return lang && lang !== 'he' ? `${PRIVACY_URL}/${lang}/` : PRIVACY_URL;
+}
 
 // A check that hasn't answered by now is treated as "couldn't check" (the
 // error state), never as a verdict.
@@ -704,8 +708,8 @@ export default function LinkCheckerScreen({ sharedText, onSharedTextHandled }) {
   }, []);
 
   const handleOpenPrivacy = useCallback(() => {
-    Linking.openURL(PRIVACY_URL);
-  }, []);
+    Linking.openURL(privacyUrlFor(lang));
+  }, [lang]);
 
   const handleIosContinue = useCallback(() => {
     setIosHelpVisible(false);

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
+    <title>Verify — Politique de confidentialité</title>
+    <meta name="description" content="Politique de confidentialité de l'application Verify de vérification de liens." />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <style>
+      :root {
+        --bg: #EEF0F6;
+        --surface: #FFFFFF;
+        --text: #1B1E2B;
+        --text-secondary: #767C93;
+        --border: #E4E7F0;
+        --accent: #3F5AE0;
+        --accent-dark: #2E42B0;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        padding: 40px 20px;
+      }
+      main {
+        width: 100%;
+        max-width: 620px;
+      }
+      .header {
+        text-align: center;
+        margin-bottom: 28px;
+      }
+      .logo {
+        width: 64px;
+        height: 64px;
+        border-radius: 16px;
+        box-shadow: 0 6px 20px rgba(40, 55, 140, 0.18);
+      }
+      h1 {
+        margin: 14px 0 4px;
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+      }
+      .updated {
+        margin: 0;
+        color: var(--text-secondary);
+        font-size: 13px;
+      }
+      .lang-notice {
+        margin: 14px 0 0;
+        font-size: 12px;
+        color: #8A6A2E;
+        background: #FDF3E3;
+        border: 1px solid #F3E1B8;
+        border-radius: 10px;
+        padding: 10px 14px;
+        direction: ltr;
+        text-align: center;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 26px 24px;
+      }
+      .card p {
+        margin: 0 0 14px;
+        font-size: 14.5px;
+        line-height: 1.8;
+      }
+      .card p:last-child { margin-bottom: 0; }
+      .card h2 {
+        font-size: 15.5px;
+        margin: 22px 0 8px;
+      }
+      .card h2:first-child { margin-top: 0; }
+      .card a { color: var(--accent); }
+      .back {
+        display: block;
+        text-align: center;
+        margin-top: 24px;
+        color: var(--accent);
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      footer {
+        margin-top: 28px;
+        text-align: center;
+        font-size: 11px;
+        color: var(--text-secondary);
+        padding: 0 8px;
+      }
+      .lang-nav {
+        margin: 14px 0 0;
+        font-size: 12.5px;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 6px 12px;
+      }
+      .lang-nav a { color: var(--accent); text-decoration: none; font-weight: 600; }
+      .lang-nav a[aria-current="page"] { color: var(--text); pointer-events: none; }
+      .lang-notice-tr {
+        margin: 10px 0 0;
+        font-size: 12px;
+        color: #8A6A2E;
+        background: #FDF3E3;
+        border: 1px solid #F3E1B8;
+        border-radius: 10px;
+        padding: 8px 12px;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="header">
+        <img class="logo" src="/icon-512.png" alt="Verify" />
+        <h1>Politique de confidentialité — Verify (vérification de liens)</h1>
+        <p class="updated">Dernière mise à jour : 16/11/2026</p>
+        <nav class="lang-nav" aria-label="Language"><a href="/privacy/" lang="he">עברית</a><a href="/privacy/en/" lang="en">English</a><a href="/privacy/ru/" lang="ru">Русский</a><a href="/privacy/fr/" lang="fr" aria-current="page">Français</a><a href="/privacy/ar/" lang="ar">العربية</a></nav>
+        <p class="lang-notice-tr">Ceci est une traduction. En cas de divergence, l'original en hébreu prévaut.</p>
+      </div>
+
+      <div class="card">
+        <p>
+          L'application Verify vous aide à vérifier si un lien que vous avez reçu peut être dangereux (hameçonnage, logiciel malveillant). Cette politique explique quelles données l'application transmet, où et pourquoi.
+        </p>
+
+        <h2>Ce qui se passe lorsque vous vérifiez un lien</h2>
+        <p>
+          Lorsque vous collez un lien et appuyez pour le vérifier, l'adresse (URL) saisie est envoyée depuis les serveurs de l'application au service Google Web Risk, afin de vérifier si elle figure sur les listes de menaces connues de Google. Cela est indispensable au fonctionnement de base de l'application — on ne peut pas vérifier un lien sans envoyer son adresse. Les adresses vérifiées ne sont stockées de façon permanente dans aucune base de données de l'application. Les journaux techniques temporaires (journaux serveur) de l'hébergeur (Vercel) peuvent les contenir, uniquement à des fins de maintenance et de diagnostic, pendant une durée limitée.
+        </p>
+
+        <h2>Lorsque vous collez ou partagez un message entier</h2>
+        <p>
+          Si vous collez ou partagez un message entier (par exemple un SMS) dans l'application, celle-ci lit le texte <strong>uniquement sur votre appareil</strong>, pour détecter deux choses : si le message est rédigé comme s'il était envoyé au nom d'un organisme connu (par exemple une banque, la Poste israélienne ou l'Autorité fiscale), et s'il contient des formulations typiques des escroqueries (par exemple une menace de blocage de compte ou une demande de paiement pour un colis).
+        </p>
+        <p>
+          <strong>Le texte du message lui-même ne quitte jamais l'appareil.</strong> Avec chaque lien du message, seuls des identifiants fixes issus d'une liste fermée sont envoyés au serveur : l'identifiant de l'organisme dont le message prétend émaner (par exemple <code>bank-hapoalim</code>) et les types de formulation détectés (par exemple <code>parcelHeld</code>). Le serveur ne les utilise que pour vérifier si le lien mène réellement au site de cet organisme, et ne les conserve ni ne les journalise. Ils ne sont pas envoyés à Google.
+        </p>
+
+        <h2>Statistiques d'utilisation</h2>
+        <p>
+          Le serveur ne compte que des chiffres agrégés : combien de vérifications ont été effectuées, combien de chaque type de résultat, combien de requêtes ont été envoyées à Google Web Risk chaque mois et combien de vérifications ont été faites sans lui. Pour compter les utilisateurs quotidiens, une empreinte à sens unique (hachage) de l'adresse IP est conservée 90 jours au maximum — pas l'adresse IP elle-même, ni le contenu des liens, ni le contenu des messages.
+        </p>
+
+        <h2>Accès au presse-papiers</h2>
+        <p>
+          L'application ne lit le presse-papiers que lorsque vous appuyez vous-même sur le bouton « Coller automatiquement ». Elle ne le lit pas automatiquement ni en arrière-plan, et ne lit pas les SMS — aucune application n'a un tel accès sur les appareils modernes, et il n'est ni demandé ni utilisé ici.
+        </p>
+
+        <h2>Informations que nous ne collectons pas</h2>
+        <p>
+          L'application ne nécessite ni inscription ni compte utilisateur, ne collecte ni nom, ni e-mail, ni numéro de téléphone, et n'affiche aucune publicité.
+        </p>
+
+        <h2>Partage avec des tiers</h2>
+        <p>
+          L'adresse que vous vérifiez est partagée avec Google (service Web Risk API) uniquement pour la vérification. Pour savoir comment Google traite ces données, consultez la politique de confidentialité de Google : <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>. Nous ne vendons ni ne partageons d'informations avec d'autres parties à des fins marketing.
+        </p>
+
+        <h2>Enfants</h2>
+        <p>
+          L'application n'est pas destinée aux enfants de moins de 13 ans, et nous ne collectons pas sciemment d'informations sur des enfants de cet âge.
+        </p>
+
+        <h2>Modifications de cette politique</h2>
+        <p>
+          Si nous modifions la manière dont l'application collecte ou utilise des informations (par exemple en ajoutant à l'avenir des données d'utilisation anonymes), nous mettrons à jour ce document et la date ci-dessus.
+        </p>
+
+        <h2>Contact</h2>
+        <p>
+          Les questions concernant cette politique peuvent être envoyées à : <a href="mailto:ronpar19@gmail.com">ronpar19@gmail.com</a>
+        </p>
+      </div>
+
+      <a class="back" href="/">Retour à l'application</a>
+      <footer>Un simple outil d'aide, sans garantie d'exactitude totale — restez toujours prudent</footer>
+    </main>
+  </body>
+</html>

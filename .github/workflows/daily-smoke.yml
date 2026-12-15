@@ -1,0 +1,40 @@
+name: Daily production check
+
+# Once a day, asks the LIVE backend about Google's official Web Risk test
+# page (scripts/smoke.mjs). If Web Risk silently stops working in
+# production (missing key, billing, quota), this run fails and GitHub
+# emails the repository owner.
+#
+# Needs one repository secret: SMOKE_APP_SECRET (same value as APP_SECRET
+# on the backend). Settings -> Secrets and variables -> Actions.
+
+on:
+  schedule:
+    - cron: '17 6 * * *'   # 06:17 UTC daily
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check the secret is configured
+        env:
+          SMOKE_APP_SECRET: ${{ secrets.SMOKE_APP_SECRET }}
+        run: |
+          if [ -z "$SMOKE_APP_SECRET" ]; then
+            echo "::error::Repository secret SMOKE_APP_SECRET is not set (Settings -> Secrets and variables -> Actions)."
+            exit 1
+          fi
+      - name: Smoke test against production
+        env:
+          SMOKE_API_URL: https://verifyapp-khaki.vercel.app/api/check-link
+          SMOKE_APP_SECRET: ${{ secrets.SMOKE_APP_SECRET }}
+        run: node scripts/smoke.mjs
