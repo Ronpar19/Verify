@@ -74,11 +74,16 @@ for (const code of CODES) {
   }
 }
 
-// 7. Terms: every language gets a non-empty body (Hebrew fallback is allowed for now)
+// 7. Terms: every language has its own body, with the same 10 numbered
+// clauses as the Hebrew original; translations say the Hebrew prevails.
+const clauseNumbers = (text) => (text.match(/^\d+\. /gm) || []).join(',');
+const heClauses = clauseNumbers(getTermsBody(DEFAULT_LANGUAGE).text);
 for (const code of CODES) {
   const { text, isFallback } = getTermsBody(code);
   check(`terms ${code}: non-empty body`, typeof text === 'string' && text.trim() !== '');
-  if (code === DEFAULT_LANGUAGE) check('terms he: is the original, not a fallback', isFallback === false);
+  check(`terms ${code}: own text, not the Hebrew fallback`, isFallback === false);
+  check(`terms ${code}: same numbered clauses as Hebrew`, clauseNumbers(text) === heClauses, clauseNumbers(text));
+  if (code !== DEFAULT_LANGUAGE) check(`terms ${code}: starts with the "Hebrew prevails" note`, text.split('\n')[0].length > 20 && /\n\n/.test(text.slice(0, 300)));
 }
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed');

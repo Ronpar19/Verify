@@ -97,6 +97,26 @@
         color: var(--text-secondary);
         padding: 0 8px;
       }
+      .lang-nav {
+        margin: 14px 0 0;
+        font-size: 12.5px;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 6px 12px;
+      }
+      .lang-nav a { color: var(--accent); text-decoration: none; font-weight: 600; }
+      .lang-nav a[aria-current="page"] { color: var(--text); pointer-events: none; }
+      .lang-notice-tr {
+        margin: 10px 0 0;
+        font-size: 12px;
+        color: #8A6A2E;
+        background: #FDF3E3;
+        border: 1px solid #F3E1B8;
+        border-radius: 10px;
+        padding: 8px 12px;
+        text-align: center;
+      }
     </style>
   </head>
   <body>
@@ -105,7 +125,7 @@
         <img class="logo" src="/icon-512.png" alt="Verify" />
         <h1>מדיניות פרטיות — Verify (בדיקת קישורים)</h1>
         <p class="updated">עודכן לאחרונה: 16/11/2026</p>
-        <p class="lang-notice">This privacy policy is currently available in Hebrew only.</p>
+        <nav class="lang-nav" aria-label="Language"><a href="/privacy/" lang="he" aria-current="page">עברית</a><a href="/privacy/en/" lang="en">English</a><a href="/privacy/ru/" lang="ru">Русский</a><a href="/privacy/fr/" lang="fr">Français</a><a href="/privacy/ar/" lang="ar">العربية</a></nav>
       </div>
 
       <div class="card">

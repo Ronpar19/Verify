@@ -15,7 +15,7 @@ import { STRINGS, isRTL, getDeviceDefaultLanguage } from './translations';
 import { getTermsBody, TERMS_KEY, TERMS_UPDATED_DATE } from './terms';
 import { rowDirection, applyDocumentDirection } from './direction';
 import { CheckIcon } from './icons';
-import { COLORS, PRIVACY_URL } from './LinkCheckerScreen';
+import { COLORS, privacyUrlFor } from './LinkCheckerScreen';
 import * as Localization from 'expo-localization';
 
 function Checkbox({ checked, onToggle }) {
@@ -85,7 +85,7 @@ export default function TermsScreen({ onAccept }) {
           </TouchableOpacity>
 
           <TouchableOpacity
-            onPress={() => Linking.openURL(PRIVACY_URL)}
+            onPress={() => Linking.openURL(privacyUrlFor(lang))}
             accessibilityRole="button"
             accessibilityLabel={t.privacyPolicyLink}
           >
