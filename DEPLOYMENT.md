@@ -139,7 +139,8 @@ open Vercel → the backend project → **Logs**, search for
 
 The log line never contains the API key or the link that was checked.
 
-**Watching the quota.** `GET /api/stats?secret=<STATS_SECRET>` now
+**Watching the quota.** `GET /api/stats` with the header
+`x-stats-secret: <STATS_SECRET>` (e.g. `curl -H "x-stats-secret: …" https://<backend>/api/stats`) now
 includes a `webRisk` block for the current month: `calls` (lookups sent
 to Google, against `freeMonthlyCalls`) and `checksWithoutWebRisk` (how
 many checks got no usable Web Risk answer). The second number should
