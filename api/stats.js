@@ -7,9 +7,12 @@
 // could extract it, which would also hand them access to these stats.
 // STATS_SECRET only ever lives server-side and in your own notes.
 //
-// Auth: pass it as either `?secret=...` (convenient for opening directly
-// in a browser) or an `x-stats-secret` header (for scripts/curl).
+// Auth: an `x-stats-secret` header only. A `?secret=` query parameter is
+// refused on purpose: URLs end up in browser history and access logs.
+// The comparison is constant-time so response timing doesn't leak how much
+// of a guess was right.
 
+import { timingSafeEqual } from 'node:crypto';
 import { getRedis } from './_lib/redis.js';
 import { STATUSES, TOTAL_KEY, statusKey, dauKey, lastNDatesUTC, monthUTC, webRiskCallsKey, webRiskUnavailableKey } from './_lib/stats.js';
 
@@ -23,8 +26,11 @@ const DEFAULT_DAYS = 7;
 function isAuthorized(req) {
   const expected = process.env.STATS_SECRET;
   if (!expected) return false; // unlike check-link's APP_SECRET, this must be configured to work at all
-  const provided = (req.headers && req.headers['x-stats-secret']) || (req.query && req.query.secret);
-  return provided === expected;
+  const provided = req.headers && req.headers['x-stats-secret'];
+  if (typeof provided !== 'string') return false;
+  const a = Buffer.from(provided);
+  const b = Buffer.from(expected);
+  return a.length === b.length && timingSafeEqual(a, b);
 }
 
 export default async function handler(req, res) {

@@ -389,7 +389,7 @@ async function run() {
     {
       process.env.STATS_SECRET = 'top-secret';
       const statsRes = mockRes();
-      await statsHandler({ method: 'GET', headers: {}, query: { secret: 'top-secret' } }, statsRes);
+      await statsHandler({ method: 'GET', headers: { 'x-stats-secret': 'top-secret' }, query: {} }, statsRes);
       check('stats -> 200', statsRes._status === 200, statsRes);
       check('stats -> totalChecks matches', statsRes._json.totalChecks === 2, statsRes._json);
       check('stats -> byStatus.safe matches', statsRes._json.byStatus.safe === 2, statsRes._json);
@@ -408,6 +408,12 @@ async function run() {
     const res2 = mockRes();
     await statsHandler({ method: 'GET', headers: { 'x-stats-secret': 'wrong' }, query: {} }, res2);
     check('stats, wrong secret -> 401', res2._status === 401, res2);
+    const res3 = mockRes();
+    await statsHandler({ method: 'GET', headers: {}, query: { secret: 'top-secret' } }, res3);
+    check('stats, right secret in the URL (not the header) -> 401', res3._status === 401, res3);
+    const res4 = mockRes();
+    await statsHandler({ method: 'GET', headers: { 'x-stats-secret': 'top-secre' }, query: {} }, res4);
+    check('stats, secret one character short -> 401', res4._status === 401, res4);
     delete process.env.STATS_SECRET;
   }
 
@@ -417,7 +423,7 @@ async function run() {
   // fail open, or forgetting to set the secret would expose it to anyone.)
   {
     const res = mockRes();
-    await statsHandler({ method: 'GET', headers: {}, query: { secret: 'anything' } }, res);
+    await statsHandler({ method: 'GET', headers: { 'x-stats-secret': 'anything' }, query: {} }, res);
     check('STATS_SECRET unset -> still 401, never open by default', res._status === 401, res);
   }
 
@@ -1383,7 +1389,7 @@ async function run() {
 
     process.env.STATS_SECRET = 'top-secret';
     const statsRes = mockRes();
-    await statsHandler({ method: 'GET', headers: {}, query: { secret: 'top-secret' } }, statsRes);
+    await statsHandler({ method: 'GET', headers: { 'x-stats-secret': 'top-secret' }, query: {} }, statsRes);
     const wr = statsRes._json.webRisk;
     check('stats -> webRisk block', wr && wr.month === month && wr.calls === 4 && wr.checksWithoutWebRisk === 2 && wr.freeMonthlyCalls === 100000, statsRes._json);
     delete process.env.STATS_SECRET;
