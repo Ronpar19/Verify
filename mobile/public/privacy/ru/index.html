@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
+    <title>Verify — Политика конфиденциальности</title>
+    <meta name="description" content="Политика конфиденциальности приложения Verify для проверки ссылок." />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <style>
+      :root {
+        --bg: #EEF0F6;
+        --surface: #FFFFFF;
+        --text: #1B1E2B;
+        --text-secondary: #767C93;
+        --border: #E4E7F0;
+        --accent: #3F5AE0;
+        --accent-dark: #2E42B0;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        padding: 40px 20px;
+      }
+      main {
+        width: 100%;
+        max-width: 620px;
+      }
+      .header {
+        text-align: center;
+        margin-bottom: 28px;
+      }
+      .logo {
+        width: 64px;
+        height: 64px;
+        border-radius: 16px;
+        box-shadow: 0 6px 20px rgba(40, 55, 140, 0.18);
+      }
+      h1 {
+        margin: 14px 0 4px;
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+      }
+      .updated {
+        margin: 0;
+        color: var(--text-secondary);
+        font-size: 13px;
+      }
+      .lang-notice {
+        margin: 14px 0 0;
+        font-size: 12px;
+        color: #8A6A2E;
+        background: #FDF3E3;
+        border: 1px solid #F3E1B8;
+        border-radius: 10px;
+        padding: 10px 14px;
+        direction: ltr;
+        text-align: center;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 26px 24px;
+      }
+      .card p {
+        margin: 0 0 14px;
+        font-size: 14.5px;
+        line-height: 1.8;
+      }
+      .card p:last-child { margin-bottom: 0; }
+      .card h2 {
+        font-size: 15.5px;
+        margin: 22px 0 8px;
+      }
+      .card h2:first-child { margin-top: 0; }
+      .card a { color: var(--accent); }
+      .back {
+        display: block;
+        text-align: center;
+        margin-top: 24px;
+        color: var(--accent);
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      footer {
+        margin-top: 28px;
+        text-align: center;
+        font-size: 11px;
+        color: var(--text-secondary);
+        padding: 0 8px;
+      }
+      .lang-nav {
+        margin: 14px 0 0;
+        font-size: 12.5px;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 6px 12px;
+      }
+      .lang-nav a { color: var(--accent); text-decoration: none; font-weight: 600; }
+      .lang-nav a[aria-current="page"] { color: var(--text); pointer-events: none; }
+      .lang-notice-tr {
+        margin: 10px 0 0;
+        font-size: 12px;
+        color: #8A6A2E;
+        background: #FDF3E3;
+        border: 1px solid #F3E1B8;
+        border-radius: 10px;
+        padding: 8px 12px;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="header">
+        <img class="logo" src="/icon-512.png" alt="Verify" />
+        <h1>Политика конфиденциальности — Verify (проверка ссылок)</h1>
+        <p class="updated">Последнее обновление: 16/11/2026</p>
+        <nav class="lang-nav" aria-label="Language"><a href="/privacy/" lang="he">עברית</a><a href="/privacy/en/" lang="en">English</a><a href="/privacy/ru/" lang="ru" aria-current="page">Русский</a><a href="/privacy/fr/" lang="fr">Français</a><a href="/privacy/ar/" lang="ar">العربية</a></nav>
+        <p class="lang-notice-tr">Это перевод. В случае расхождений преимущественную силу имеет оригинал на иврите.</p>
+      </div>
+
+      <div class="card">
+        <p>
+          Приложение Verify помогает проверить, может ли полученная вами ссылка быть опасной (фишинг, вредоносные программы). Эта политика объясняет, какие данные приложение передаёт, куда и зачем.
+        </p>
+
+        <h2>Что происходит, когда вы проверяете ссылку</h2>
+        <p>
+          Когда вы вставляете ссылку и нажимаете «Проверить», введённый адрес (URL) отправляется с серверов приложения в сервис Google Web Risk, чтобы проверить, есть ли он в списках известных угроз Google. Это необходимо для базовой работы приложения — проверить ссылку, не отправив её адрес на проверку, невозможно. Проверяемые адреса не хранятся постоянно ни в какой базе данных приложения. Временные служебные записи (журналы сервера) хостинг-провайдера (Vercel) могут содержать их только для обслуживания и диагностики неполадок, в течение ограниченного времени.
+        </p>
+
+        <h2>Когда вы вставляете или пересылаете целое сообщение</h2>
+        <p>
+          Если вы вставите или перешлёте в приложение целое сообщение (например, SMS), приложение прочитает текст <strong>только на вашем устройстве</strong>, чтобы определить две вещи: написано ли сообщение так, будто оно отправлено от имени известной организации (например, банка, Почты Израиля или Налогового управления), и есть ли в нём формулировки, типичные для мошенничества (например, угроза заблокировать счёт или требование оплатить посылку).
+        </p>
+        <p>
+          <strong>Сам текст сообщения никогда не покидает устройство.</strong> Вместе с каждой ссылкой из сообщения на сервер отправляются лишь постоянные идентификаторы из закрытого списка: идентификатор организации, от имени которой якобы написано сообщение (например, <code>bank-hapoalim</code>), и типы обнаруженных формулировок (например, <code>parcelHeld</code>). Сервер использует их только для того, чтобы проверить, действительно ли ссылка ведёт на сайт этой организации, и не хранит и не записывает их в журналы. В Google они не передаются.
+        </p>
+
+        <h2>Статистика использования</h2>
+        <p>
+          Сервер подсчитывает только суммарные показатели: сколько проверок выполнено, сколько результатов каждого типа, сколько запросов отправлено в Google Web Risk за месяц и сколько проверок выполнено без него. Для подсчёта ежедневных пользователей не более 90 дней хранится односторонний хеш IP-адреса — не сам IP-адрес, не содержимое ссылок и не содержимое сообщений.
+        </p>
+
+        <h2>Доступ к буферу обмена</h2>
+        <p>
+          Приложение читает буфер обмена только тогда, когда вы сами нажимаете кнопку «Автовставка». Оно не читает буфер обмена автоматически или в фоновом режиме и не читает SMS — на современных устройствах ни у одного приложения нет такого доступа, и здесь он не запрашивается и не используется.
+        </p>
+
+        <h2>Информация, которую мы не собираем</h2>
+        <p>
+          Приложение не требует регистрации или учётной записи, не собирает имя, адрес электронной почты или номер телефона и не показывает рекламу.
+        </p>
+
+        <h2>Передача третьим лицам</h2>
+        <p>
+          Проверяемый адрес передаётся Google (сервис Web Risk API) только для проверки. О том, как Google обращается с этими данными, см. политику конфиденциальности Google: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>. Мы не продаём и не передаём информацию другим лицам в маркетинговых целях.
+        </p>
+
+        <h2>Дети</h2>
+        <p>
+          Приложение не предназначено для детей младше 13 лет, и мы сознательно не собираем информацию о детях этого возраста.
+        </p>
+
+        <h2>Изменения этой политики</h2>
+        <p>
+          Если мы изменим способ, которым приложение собирает или использует информацию (например, добавим в будущем анонимные данные об использовании), мы обновим этот документ и дату выше.
+        </p>
+
+        <h2>Связь</h2>
+        <p>
+          Вопросы об этой политике можно направлять по адресу: <a href="mailto:ronpar19@gmail.com">ronpar19@gmail.com</a>
+        </p>
+      </div>
+
+      <a class="back" href="/">Вернуться в приложение</a>
+      <footer>Лишь вспомогательный инструмент без гарантии полной точности — всегда будьте осторожны</footer>
+    </main>
+  </body>
+</html>

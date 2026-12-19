@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
+    <title>Verify — Privacy Policy</title>
+    <meta name="description" content="Privacy policy of the Verify link-checking app." />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <style>
+      :root {
+        --bg: #EEF0F6;
+        --surface: #FFFFFF;
+        --text: #1B1E2B;
+        --text-secondary: #767C93;
+        --border: #E4E7F0;
+        --accent: #3F5AE0;
+        --accent-dark: #2E42B0;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        padding: 40px 20px;
+      }
+      main {
+        width: 100%;
+        max-width: 620px;
+      }
+      .header {
+        text-align: center;
+        margin-bottom: 28px;
+      }
+      .logo {
+        width: 64px;
+        height: 64px;
+        border-radius: 16px;
+        box-shadow: 0 6px 20px rgba(40, 55, 140, 0.18);
+      }
+      h1 {
+        margin: 14px 0 4px;
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+      }
+      .updated {
+        margin: 0;
+        color: var(--text-secondary);
+        font-size: 13px;
+      }
+      .lang-notice {
+        margin: 14px 0 0;
+        font-size: 12px;
+        color: #8A6A2E;
+        background: #FDF3E3;
+        border: 1px solid #F3E1B8;
+        border-radius: 10px;
+        padding: 10px 14px;
+        direction: ltr;
+        text-align: center;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 26px 24px;
+      }
+      .card p {
+        margin: 0 0 14px;
+        font-size: 14.5px;
+        line-height: 1.8;
+      }
+      .card p:last-child { margin-bottom: 0; }
+      .card h2 {
+        font-size: 15.5px;
+        margin: 22px 0 8px;
+      }
+      .card h2:first-child { margin-top: 0; }
+      .card a { color: var(--accent); }
+      .back {
+        display: block;
+        text-align: center;
+        margin-top: 24px;
+        color: var(--accent);
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      footer {
+        margin-top: 28px;
+        text-align: center;
+        font-size: 11px;
+        color: var(--text-secondary);
+        padding: 0 8px;
+      }
+      .lang-nav {
+        margin: 14px 0 0;
+        font-size: 12.5px;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 6px 12px;
+      }
+      .lang-nav a { color: var(--accent); text-decoration: none; font-weight: 600; }
+      .lang-nav a[aria-current="page"] { color: var(--text); pointer-events: none; }
+      .lang-notice-tr {
+        margin: 10px 0 0;
+        font-size: 12px;
+        color: #8A6A2E;
+        background: #FDF3E3;
+        border: 1px solid #F3E1B8;
+        border-radius: 10px;
+        padding: 8px 12px;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="header">
+        <img class="logo" src="/icon-512.png" alt="Verify" />
+        <h1>Privacy Policy — Verify (link checker)</h1>
+        <p class="updated">Last updated: 16/11/2026</p>
+        <nav class="lang-nav" aria-label="Language"><a href="/privacy/" lang="he">עברית</a><a href="/privacy/en/" lang="en" aria-current="page">English</a><a href="/privacy/ru/" lang="ru">Русский</a><a href="/privacy/fr/" lang="fr">Français</a><a href="/privacy/ar/" lang="ar">العربية</a></nav>
+        <p class="lang-notice-tr">This is a translation. If it differs from the Hebrew original, the Hebrew original prevails.</p>
+      </div>
+
+      <div class="card">
+        <p>
+          The Verify app helps you check whether a link you received may be dangerous (phishing, malware). This policy explains what data the app sends, where, and why.
+        </p>
+
+        <h2>What happens when you check a link</h2>
+        <p>
+          When you paste a link and tap to check it, the address (URL) you entered is sent from the app's servers to the Google Web Risk service, to check whether it appears on Google's lists of known threats. This is necessary for the app's basic function — a link cannot be checked without sending its address for checking. The addresses you check are not stored permanently in any app database. Temporary operating records (server logs) of the hosting provider (Vercel) may include them for maintenance and troubleshooting only, for a limited time.
+        </p>
+
+        <h2>When you paste or share a whole message</h2>
+        <p>
+          If you paste or share a whole message (for example an SMS) into the app, the app reads the text <strong>on your device only</strong>, to detect two things: whether the message is written as if sent on behalf of a known body (for example a bank, Israel Post or the Tax Authority), and whether it contains wording typical of scams (for example a threat to block an account or a request to pay for a parcel).
+        </p>
+        <p>
+          <strong>The message text itself never leaves the device.</strong> Together with each link in the message, only fixed identifiers from a closed list are sent to the server: the identifier of the body the message claims to come from (for example <code>bank-hapoalim</code>) and the types of wording detected (for example <code>parcelHeld</code>). The server uses them only to check whether the link really leads to that body's website, and does not store or log them. They are not sent to Google.
+        </p>
+
+        <h2>Usage statistics</h2>
+        <p>
+          The server counts aggregate numbers only: how many checks were made, how many of each result type, how many requests were sent to Google Web Risk each month and how many checks were made without it. To count daily users, a one-way hash of the IP address is kept for at most 90 days — not the IP address itself, not the content of links and not the content of messages.
+        </p>
+
+        <h2>Clipboard access</h2>
+        <p>
+          The app reads the clipboard only when you yourself tap the "Auto-paste" button. It does not read the clipboard automatically or in the background, and it does not read SMS messages — no app has such access on modern devices, and it is neither requested nor done here.
+        </p>
+
+        <h2>Information we do not collect</h2>
+        <p>
+          The app requires no registration or user account, does not collect your name, email or phone number, and shows no ads.
+        </p>
+
+        <h2>Sharing with third parties</h2>
+        <p>
+          The address you check is shared with Google (Web Risk API service) for the check only. For how Google handles this data, see Google's privacy policy: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>. We do not sell or share information with any other parties for marketing purposes.
+        </p>
+
+        <h2>Children</h2>
+        <p>
+          The app is not intended for children under 13, and we do not knowingly collect information from children of that age.
+        </p>
+
+        <h2>Changes to this policy</h2>
+        <p>
+          If we change how the app collects or uses information (for example, adding anonymous usage data in the future), we will update this document and the date above.
+        </p>
+
+        <h2>Contact</h2>
+        <p>
+          Questions about this policy can be sent to: <a href="mailto:ronpar19@gmail.com">ronpar19@gmail.com</a>
+        </p>
+      </div>
+
+      <a class="back" href="/">Back to the app</a>
+      <footer>An aid only, with no guarantee of complete accuracy — always stay careful</footer>
+    </main>
+  </body>
+</html>
